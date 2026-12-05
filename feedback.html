@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обратная связь — QAZAQ GAME</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="api-ui.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container header__container">
+
+        <a href="Main(Index).html" class="logo">
+            QAZAQ GAME
+        </a>
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Открыть меню"
+            aria-expanded="false"
+            aria-controls="mainNavigation">
+
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="navigation" id="mainNavigation">
+            <a href="Main(Index).html">Главная</a>
+            <a href="Main(Index).html#games">Игры</a>
+            <a href="profile.html">Профиль</a>
+            <a href="feedback.html">Обратная связь</a>
+        </nav>
+
+    </div>
+</header>
+
+<main class="feedback-layout">
+    <div class="container feedback-grid">
+
+        <section class="feedback-intro">
+            <h1>Нам важно ваше мнение!</h1>
+
+            <p>
+                Есть предложения по улучшению проекта, отзывы
+                о традиционных играх или вы нашли неточность
+                в описании? Напишите нам, мы обязательно ответим!
+            </p>
+
+            <div class="feedback-contact-details">
+                <p>Email: <a href="mailto:ksyngys9@gmail.com">
+                    ksyngys99@gmail.com</a></p>
+                <p>Телефон: <a href="tel:+77058960424">
+                    +7 705 896 04 24</a></p>
+            </div>
+        </section>
+
+        <section class="feedback-form-card">
+            <h2>Отправить обращение</h2>
+
+            <p id="feedbackUser" class="feedback-user">
+                Проверяем авторизацию...
+            </p>
+
+            <form id="feedbackForm" hidden>
+                <div class="feedback-form-group">
+                    <label for="feedbackType">Тип обращения</label>
+                    <select id="feedbackType" name="type">
+                        <option value="Предложение">Предложение</option>
+                        <option value="Отзыв">Отзыв</option>
+                        <option value="Замечание">Замечание</option>
+                        <option value="Вопрос">Вопрос</option>
+                    </select>
+                </div>
+
+                <div class="feedback-form-group">
+                    <label for="feedbackSubject">Тема</label>
+                    <input
+                        type="text"
+                        id="feedbackSubject"
+                        name="subject"
+                        maxlength="150"
+                        placeholder="Например: Предложение по игре Тоғыз құмалақ"
+                    >
+                </div>
+
+                <div class="feedback-form-group">
+                    <label for="feedbackMessage">Сообщение</label>
+                    <textarea
+                        id="feedbackMessage"
+                        name="message"
+                        rows="5"
+                        maxlength="5000"
+                        placeholder="Опишите ваше обращение во всех деталях..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="feedback-form-group">
+                    <label for="feedbackImage">Прикрепить фото</label>
+
+                    <label for="feedbackImage" class="feedback-upload">
+                        <span class="feedback-upload-plus">+</span>
+                        <span id="feedbackImageLabel">
+                            Выбрать изображение
+                        </span>
+                    </label>
+
+                    <input
+                        type="file"
+                        id="feedbackImage"
+                        name="image"
+                        accept="image/png,image/jpeg"
+                        hidden
+                    >
+
+                
+
+                    <img id="feedbackPreview" class="feedback-preview" alt="Предпросмотр фотографии" hidden>
+
+                    <p class="feedback-file-hint">
+                        Форматы PNG и JPG, размер до 5 МБ
+                    </p>
+                </div>
+
+                <button type="submit" class="feedback-submit-button">
+                    Отправить
+                </button>
+            </form>
+
+            <p id="feedbackStatus" class="feedback-status"
+               role="status"></p>
+        </section>
+
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-container">
+        <div class="footer-brand">
+            <a href="Main(Index).html" class="footer-logo">QAZAQ GAME</a>
+            <p>Традиции, история и современные игры в одном месте.</p>
+        </div>
+        <div class="footer-contacts">
+            <h3>КОНТАКТЫ</h3>
+            <a href="mailto:ksyngys9@gmail.com">ksyngys9@gmail.com</a>
+            <a href="tel:+77058960424">+7 705 896 04 24</a>
+            <strong>© 2026 QAZAQ GAME</strong>
+        </div>
+    </div>
+</footer>
+
+<script src="api-ui.js"></script>
+<script src="script.js"></script>
+
+<script>
+    // Предпросмотр выбранной фотографии.
+    // Это пока только отображение: загрузка на сервер добавляется отдельно.
+    const imageInput = document.getElementById("feedbackImage");
+    const imagePreview = document.getElementById("feedbackPreview");
+    const imageLabel = document.getElementById("feedbackImageLabel");
+
+    if (imageInput && imagePreview && imageLabel) {
+        imageInput.addEventListener("change", function () {
+            const file = imageInput.files[0];
+
+            if (!file) {
+                imagePreview.hidden = true;
+                imagePreview.removeAttribute("src");
+                imageLabel.textContent = "Выбрать изображение";
+                return;
+            }
+
+            if (!["image/jpeg", "image/png"].includes(file.type)) {
+                imageInput.value = "";
+                imagePreview.hidden = true;
+                imagePreview.removeAttribute("src");
+                imageLabel.textContent = "Выбрать изображение";
+                alert("Выберите изображение в формате JPG или PNG.");
+                return;
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+                imageInput.value = "";
+                imagePreview.hidden = true;
+                imagePreview.removeAttribute("src");
+                imageLabel.textContent = "Выбрать изображение";
+                alert("Размер фотографии не должен превышать 5 МБ.");
+                return;
+            }
+
+            imageLabel.textContent = file.name;
+            imagePreview.src = URL.createObjectURL(file);
+            imagePreview.hidden = false;
+        });
+    }
+</script>
+
+</body>
+</html>

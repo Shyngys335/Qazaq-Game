@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Панель управления — QAZAQ GAME</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="api-ui.css">
+</head>
+<body>
+<header class="header">
+  <div class="container header__container">
+    <a href="Main(Index).html" class="logo">QAZAQ GAME</a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNavigation"><span></span><span></span><span></span></button>
+    <nav class="navigation" id="mainNavigation">
+      <a href="Main(Index).html">Главная</a><a href="Main(Index).html#games">Игры</a>
+      <a href="profile.html">Профиль</a><a href="feedback.html">Обратная связь</a>
+    </nav>
+  </div>
+</header>
+
+<main class="admin-main">
+  <div class="container">
+    <div class="admin-heading">
+      <div><span class="admin-eyebrow">QAZAQ GAME / CONTROL CENTER</span><h1>Панель управления</h1><p>Управление контентом и сообществом проекта</p></div>
+      <a class="admin-back" href="Main(Index).html">На главную</a>
+    </div>
+    <div id="adminNotice" class="admin-notice" role="status">Проверка доступа...</div>
+    <div id="adminContent" hidden>
+      <section class="admin-stats">
+        <article class="admin-stat"><span>ПОЛЬЗОВАТЕЛИ</span><strong id="usersCount">—</strong></article>
+        <article class="admin-stat"><span>ИГРЫ</span><strong id="gamesCount">—</strong></article>
+        <article class="admin-stat"><span>ОБРАЩЕНИЯ</span><strong id="feedbackCount">—</strong></article>
+      </section>
+
+      <section class="admin-panel">
+        <div class="admin-section-title"><div><span class="admin-eyebrow">CONTENT</span><h2>Игры</h2></div></div>
+        <form id="gameForm" class="admin-game-form">
+          <input type="hidden" id="gameId">
+          <label>Название игры<input id="gameName" maxlength="100" required placeholder="Например, Көкпар"></label>
+          <label>Описание<textarea id="gameDescription" rows="2" placeholder="Описание игры"></textarea></label>
+          <label>Фотография игры<input id="gameImageFile" type="file" accept="image/png,image/jpeg"></label>
+          <div class="admin-game-preview" id="gameImagePreviewWrap" hidden><img id="gameImagePreview" alt="Предпросмотр обложки"><span>Предпросмотр изображения</span></div>
+          <div class="admin-form-actions"><button class="admin-primary" type="submit" id="gameSubmit">Добавить игру</button><button class="admin-secondary" type="button" id="gameCancel" hidden>Отмена</button></div>
+        </form>
+        <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>ID</th><th>Игра</th><th>Описание</th><th>Действия</th></tr></thead><tbody id="gamesTable"></tbody></table></div>
+      </section>
+
+      <section class="admin-panel">
+        <div class="admin-section-title"><div><span class="admin-eyebrow">COMMUNITY</span><h2>Обратная связь</h2></div></div>
+        <div class="admin-table-wrap admin-feedback-scroll"><table class="admin-table"><thead><tr><th>Пользователь</th><th>Сообщение</th><th>Дата</th><th>Статус</th><th>Действия</th></tr></thead><tbody id="feedbackTable"></tbody></table></div>
+      </section>
+
+      <section class="admin-panel" id="resolvedFeedbackPanel">
+        <div class="admin-section-title"><div><span class="admin-eyebrow">ARCHIVE</span><h2>Решённые предложения</h2><p>Скрытые из основного списка одобренные и отклонённые предложения. Их можно вернуть на рассмотрение.</p></div></div>
+        <div class="admin-table-wrap admin-feedback-scroll admin-resolved-scroll"><table class="admin-table"><thead><tr><th>Пользователь</th><th>Сообщение</th><th>Дата</th><th>Статус</th><th>Действия</th></tr></thead><tbody id="resolvedFeedbackTable"></tbody></table></div>
+      </section>
+
+      <section class="admin-panel" id="usersPanel" hidden>
+        <div class="admin-section-title"><div><span class="admin-eyebrow">COMMUNITY</span><h2>Пользователи</h2><p id="usersHint">Просмотр зарегистрированных пользователей</p></div></div>
+        <label class="admin-search-label" for="usersSearch">Поиск по имени или email</label>
+        <input id="usersSearch" class="admin-search" type="search" placeholder="Начните вводить имя или email...">
+        <div class="admin-table-wrap admin-users-scroll"><table class="admin-table"><thead><tr><th>ID</th><th>Имя</th><th>Email</th><th>Дата регистрации</th><th>Роль</th><th id="roleActionHeader">Изменить роль</th></tr></thead><tbody id="usersTable"></tbody></table></div>
+        <p class="admin-scroll-hint">Прокручивайте список, чтобы увидеть остальных пользователей.</p>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="site-footer"><div class="container footer-container"><div class="footer-brand"><a href="Main(Index).html" class="footer-logo">QAZAQ GAME</a><p>Традиции, история и современные игры в одном месте.</p></div><div class="footer-contacts"><h3>КОНТАКТЫ</h3><a href="mailto:ksyngys9@gmail.com">ksyngys9@gmail.com</a><a href="tel:+77058960424">+7 705 896 04 24</a><strong>© 2026 QAZAQ GAME</strong></div></div></footer>
+<script src="api-ui.js"></script>
+<script src="script.js"></script><script src="admin.js"></script>
+</body>
+</html>

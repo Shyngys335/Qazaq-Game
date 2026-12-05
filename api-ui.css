@@ -1,0 +1,59 @@
+/* QAZAQ GAME — состояние сетевых запросов */
+#qg-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(16, 36, 28, .28);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .18s ease, visibility .18s ease;
+}
+#qg-loader.is-visible { opacity: 1; visibility: visible; }
+.qg-loader-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 22px;
+    border-radius: 12px;
+    background: #fff;
+    color: #10241c;
+    box-shadow: 0 12px 35px rgba(0,0,0,.18);
+    font: 600 14px Arial, sans-serif;
+}
+.qg-spinner {
+    width: 24px; height: 24px;
+    border: 3px solid #e5e0d5;
+    border-top-color: #c99d35;
+    border-radius: 50%;
+    animation: qg-spin .75s linear infinite;
+}
+@keyframes qg-spin { to { transform: rotate(360deg); } }
+#qg-toast {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 9999;
+    max-width: min(390px, calc(100vw - 44px));
+    padding: 14px 18px;
+    border-radius: 10px;
+    background: #10241c;
+    color: #fff;
+    box-shadow: 0 8px 28px rgba(0,0,0,.2);
+    font: 14px/1.45 Arial, sans-serif;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: .2s ease;
+}
+#qg-toast.is-visible { opacity: 1; visibility: visible; transform: translateY(0); }
+#qg-toast.is-error { background: #8d2f2f; }
+@media (max-width: 600px) {
+    #qg-toast { right: 14px; bottom: 14px; max-width: calc(100vw - 28px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    #qg-loader, #qg-toast { transition: none; }
+    .qg-spinner { animation-duration: 1.5s; }
+}

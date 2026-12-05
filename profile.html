@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль — QAZAQ GAME</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="api-ui.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container header__container">
+
+        <a href="Main(Index).html" class="logo">QAZAQ GAME</a>
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Открыть меню"
+            aria-expanded="false"
+            aria-controls="mainNavigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="navigation" id="mainNavigation">
+            <a href="Main(Index).html">Главная</a>
+            <a href="Main(Index).html#games">Игры</a>
+            <a href="profile.html">Профиль</a>
+            <a href="feedback.html">Обратная связь</a>
+        </nav>
+
+    </div>
+</header>
+
+<main class="profile-dashboard">
+    <div class="container profile-layout">
+
+        <section class="profile-user-card">
+
+            <div class="profile-avatar" id="profileAvatar">QG</div>
+
+            <h1 id="profileName">Мой профиль</h1>
+            <p class="profile-subtitle">Любитель народных игр</p>
+
+            <div class="profile-divider"></div>
+
+            <!-- Данные авторизованного пользователя -->
+            <div id="userProfile" hidden>
+
+                <div class="profile-detail">
+                    <span>EMAIL АДРЕС</span>
+                    <strong id="profileEmail"></strong>
+                </div>
+
+                <div class="profile-detail">
+                    <span>ДАТА РЕГИСТРАЦИИ</span>
+                    <strong id="profileDate">Участник QAZAQ GAME</strong>
+                </div>
+
+                <div class="profile-user-actions">
+                    <button
+                        type="button"
+                        class="profile-edit-button"
+                        id="editProfileButton">
+                        Редактировать профиль
+                    </button>
+
+                    <button
+                        type="button"
+                        class="profile-logout-button"
+                        id="logoutButton">
+                        Выйти
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Кнопки для пользователя, который не вошёл -->
+            <div id="guestActions" class="profile-guest-actions" hidden>
+                <a href="login.html" class="profile-edit-button">
+                    Войти
+                </a>
+
+                <a href="register.html" class="profile-logout-button">
+                    Создать профиль
+                </a>
+            </div>
+
+            <p
+                id="profileStatus"
+                class="profile-status"
+                role="status"
+                aria-live="polite">
+                Загрузка профиля...
+            </p>
+
+        </section>
+
+        <div class="profile-content">
+
+            <section class="profile-column">
+                <h2>Недавно посещённые игры</h2>
+
+                <div id="profileProgress" aria-live="polite">
+                    <p class="profile-suggestions-empty">Загрузка статей...</p>
+                </div>
+
+            </section>
+
+            <section class="profile-column">
+                <h2>Предложения</h2>
+
+                <div id="profileSuggestions" aria-live="polite">
+                    <p class="profile-suggestions-empty">Загрузка предложений...</p>
+                </div>
+
+                <a href="feedback.html" class="profile-add-suggestion">
+                    + Предложить идею
+                </a>
+            </section>
+
+        </div>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-container">
+
+        <div class="footer-brand">
+            <a href="Main(Index).html" class="footer-logo">QAZAQ GAME</a>
+            <p>Традиции, история и современные игры в одном месте.</p>
+        </div>
+
+        <div class="footer-contacts">
+            <h3>КОНТАКТЫ</h3>
+            <a href="mailto:ksyngys9@gmail.com">ksyngys9@gmail.com</a>
+            <a href="tel:+77058960424">+7 705 896 04 24</a>
+            <strong>© 2026 QAZAQ GAME</strong>
+        </div>
+
+    </div>
+</footer>
+
+<script src="api-ui.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

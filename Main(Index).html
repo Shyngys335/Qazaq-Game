@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QAZAQ GAME</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Мобильное меню */
+        .header__container {
+            position: relative;
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            padding: 9px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 10002;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 24px;
+            height: 3px;
+            background: #10241c;
+            border-radius: 3px;
+            transition: transform 0.25s, opacity 0.2s;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                position: relative;
+                z-index: 10000;
+                overflow: visible;
+            }
+
+            .header .header__container {
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                gap: 10px;
+                width: calc(100% - 32px);
+                margin: 0 auto;
+                padding: 10px 0;
+                min-height: 44px;
+                box-sizing: border-box;
+            }
+
+            .header .logo {
+                position: static !important;
+                display: block;
+                transform: none !important;
+                margin: 0 !important;
+                text-align: left !important;
+                font-size: 19px;
+                line-height: 1.2;
+                flex: 0 1 auto;
+            }
+
+            .header .menu-toggle {
+                display: flex !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                margin: 0 0 0 auto;
+            }
+
+            .header .navigation {
+                display: none !important;
+                position: absolute !important;
+                top: 100% !important;
+                left: -16px !important;
+                right: -16px !important;
+                width: auto !important;
+                height: auto !important;
+                margin: 0 !important;
+                padding: 12px 20px !important;
+                background: #f5f1e8 !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 0 !important;
+                transform: none !important;
+                box-sizing: border-box;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+                z-index: 10001;
+            }
+
+            .header .navigation.is-open {
+                display: flex !important;
+            }
+
+            .header .navigation a {
+                display: block !important;
+                width: 100%;
+                padding: 14px 8px !important;
+                color: #10241c !important;
+                text-align: left !important;
+                text-decoration: none;
+                border-bottom: 1px solid #d5d0c5;
+                box-sizing: border-box;
+            }
+
+            .header .navigation a:last-child {
+                border-bottom: none;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="api-ui.css">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container header__container">
+
+        <a href="Main(Index).html" class="logo">
+            QAZAQ GAME
+        </a>
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Открыть меню"
+            aria-expanded="false"
+            aria-controls="mainNavigation">
+
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="navigation" id="mainNavigation">
+            <a href="Main(Index).html">Главная</a>
+            <a href="Main(Index).html#games">Игры</a>
+            <a href="profile.html">Профиль</a>
+            <a href="feedback.html">Обратная связь</a>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="container hero__container">
+
+            <div class="hero__content">
+                <h1>
+                    ПОЗНАЙ<br>
+                    КАЗАХСКИЕ<br>
+                    ИГРЫ
+                </h1>
+
+                <p>
+                    Традиционные игры Казахстана —
+                    история, культура и наследие
+                    в одном месте.
+                </p>
+            </div>
+
+            <div class="hero__image">
+                <img src="images/асык ату(реал).jpg"
+                     alt="Казахские традиционные игры">
+            </div>
+
+        </div>
+    </section>
+
+    <section class="games" id="games">
+        <div class="container">
+
+            <div class="section-header">
+                <h2>ПОПУЛЯРНЫЕ ИГРЫ</h2>
+
+                <div class="search">
+                    <span class="search__icon">⌕</span>
+                    <input type="text" id="searchInput"
+                           placeholder="Поиск игры"
+                           aria-label="Поиск игры">
+                </div>
+            </div>
+
+            <div class="games__list" id="gamesList">
+
+                <article class="game-card">
+                    <img src="images/асык ату(реал)2.jpg" alt="Асык ату">
+                    <div class="game-card__content">
+                        <h3>Асык ату</h3>
+                        <p>Традиционная казахская игра на меткость.</p>
+                        <a href="asyk-atu.html" class="game-card__button">Подробнее</a>
+                    </div>
+                </article>
+
+                <article class="game-card">
+                    <img src="images/бес асык(реал).jpg" alt="Бес асык">
+                    <div class="game-card__content">
+                        <h3>Бес асык</h3>
+                        <p>Игра на ловкость, точность и внимание.</p>
+                        <a href="bes-asyk.html" class="game-card__button">Подробнее</a>
+                    </div>
+                </article>
+
+                <article class="game-card">
+                    <img src="images/тогыз кумалак(реал).jpeg" alt="Тоғыз құмалақ">
+                    <div class="game-card__content">
+                        <h3>Тоғыз құмалақ</h3>
+                        <p>Традиционная интеллектуальная игра.</p>
+                        <a href="togyz-kumalak.html" class="game-card__button">Подробнее</a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="about">
+        <div class="container about__container">
+
+            <div class="about__content">
+                <h2>О ПРОЕКТЕ</h2>
+                <p>
+                    QAZAQ GAME — это проект,
+                    посвящённый традиционным
+                    казахским играм.
+                </p>
+                <p>
+                    Здесь можно узнать больше
+                    об истории, правилах и
+                    особенностях национальных игр.
+                </p>
+            </div>
+
+            <div class="about__box">
+                <div class="about__item">
+                    <span>01</span>
+                    <h3>ТРАДИЦИИ</h3>
+                </div>
+                <div class="about__item">
+                    <span>02</span>
+                    <h3>ИСТОРИЯ</h3>
+                </div>
+                <div class="about__item">
+                    <span>03</span>
+                    <h3>СОВРЕМЕННОСТЬ</h3>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-container">
+
+        <div class="footer-brand">
+            <a href="Main(Index).html" class="footer-logo">QAZAQ GAME</a>
+            <p>Традиции, история и современные игры в одном месте.</p>
+        </div>
+
+        <div class="footer-contacts">
+            <h3>КОНТАКТЫ</h3>
+            <a href="mailto:ksyngys99@gmail.com">ksyngys9@gmail.com</a>
+            <a href="tel:+77058960424">+7 705 896 04 24</a>
+            <strong>© 2026 QAZAQ GAME</strong>
+        </div>
+
+    </div>
+</footer>
+
+<script src="api-ui.js"></script>
+<script src="script.js"></script>
+
+
+</body>
+</html>

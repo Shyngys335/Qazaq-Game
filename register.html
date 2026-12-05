@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Создание профиля — QAZAQ GAME</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="api-ui.css">
+</head>
+
+<body>
+
+    <header class="header">
+    <div class="container header__container">
+
+        <a href="Main(Index).html" class="logo">
+            QAZAQ GAME
+        </a>
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Открыть меню"
+            aria-expanded="false"
+            aria-controls="mainNavigation">
+
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="navigation" id="mainNavigation">
+            <a href="Main(Index).html">Главная</a>
+            <a href="Main(Index).html#games">Игры</a>
+            <a href="profile.html">Профиль</a>
+            <a href="feedback.html">Обратная связь</a>
+        </nav>
+
+    </div>
+</header>
+
+    <main>
+
+        <section class="form-page">
+
+            <div class="container">
+
+                <div class="form-box">
+
+                    <span class="game-label">
+                        QAZAQ GAME
+                    </span>
+
+                    <h1>
+                        СОЗДАТЬ ПРОФИЛЬ
+                    </h1>
+
+                    <p class="form-description">
+                        Заполните данные для создания аккаунта.
+                    </p>
+
+
+                    <form id="registerForm">
+
+                        <div class="form-group">
+
+                            <label for="registerName">
+                                Имя
+                            </label>
+
+                            <input
+                                type="text"
+                                id="registerName"
+                                name="name"
+                                placeholder="Введите имя"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="registerEmail">
+                                Электронная почта
+                            </label>
+
+                            <input
+                                type="email"
+                                id="registerEmail"
+                                name="email"
+                                placeholder="Введите email"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="registerPassword">
+                                Пароль
+                            </label>
+
+                            <input
+                                type="password"
+                                id="registerPassword"
+                                name="password"
+                                placeholder="Введите пароль"
+                                minlength="6"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="registerPasswordRepeat">
+                                Повторите пароль
+                            </label>
+
+                            <input
+                                type="password"
+                                id="registerPasswordRepeat"
+                                name="passwordRepeat"
+                                placeholder="Повторите пароль"
+                                minlength="6"
+                                required
+                            >
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="main-button"
+                        >
+                            СОЗДАТЬ ПРОФИЛЬ
+                        </button>
+
+                    </form>
+
+
+                    <p class="form-bottom">
+                        Уже есть аккаунт?
+                        <a href="login.html">
+                            Войти
+                        </a>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="site-footer">
+    <div class="container footer-container">
+        <div class="footer-brand">
+            <a href="Main(Index).html" class="footer-logo">
+                QAZAQ GAME
+            </a>
+            <p>Традиции, история и современные игры в одном месте.</p>
+        </div>
+
+        <div class="footer-contacts">
+            <h3>КОНТАКТЫ</h3>
+            <a href="mailto:ksyngys9@gmail.com">
+                ksyngys9@gmail.com
+            </a>
+            <a href="tel:+77058960424">
+                +7 705 896 04 24
+            </a>
+            <strong>© 2026 QAZAQ GAME</strong>
+        </div>
+    </div>
+</footer>
+
+
+    <script src="api-ui.js"></script>
+<script src="script.js"></script>
+
+</body>
+
+</html>
