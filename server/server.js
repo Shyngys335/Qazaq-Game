@@ -65,7 +65,7 @@ const gameUpload = multer({
 
 app.use(cors({
     origin: (origin, callback) => {
-        const allowed = !origin || /^https:\/\/shyngys335\.github\.io$/.test(origin) || /^http:\/\/localhost(:\d+)?$/.test(origin) || /^http:\/\/127\.0\.0\.1(:\d+)?$/.test(origin);
+        const allowed = !origin || /^https:\/\/shyngys335\.github\.io$/.test(origin) || /^https:\/\/qazaq-game\.onrender\.com$/.test(origin) || /^http:\/\/localhost(:\d+)?$/.test(origin) || /^http:\/\/127\.0\.0\.1(:\d+)?$/.test(origin);
         callback(allowed ? null : new Error('Origin is not allowed by CORS'), allowed);
     },
     credentials: true
