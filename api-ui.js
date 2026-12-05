@@ -39,6 +39,10 @@
 
     window.QazaqUI = { showToast };
 
+    // После создания Render-сервиса вставьте его адрес ниже.
+    // Локально оставьте пустую строку: запросы пойдут на localhost:3000.
+    window.QAZAQ_API_URL = window.QAZAQ_API_URL || '';
+
     const originalFetch = window.fetch.bind(window);
     window.fetch = async (...args) => {
         const requestUrl = typeof args[0] === 'string'
@@ -46,6 +50,13 @@
             : (args[0] && args[0].url) || '';
         const isApiRequest = requestUrl.includes('/api/');
         if (!isApiRequest) return originalFetch(...args);
+
+        const apiBase = window.QAZAQ_API_URL || '';
+        if (apiBase && requestUrl.startsWith('/')) {
+            args[0] = apiBase.replace(/\/$/, '') + requestUrl;
+        } else if (apiBase && requestUrl.startsWith(window.location.origin + '/')) {
+            args[0] = apiBase.replace(/\/$/, '') + requestUrl.slice(window.location.origin.length);
+        }
 
         showLoader();
         try {

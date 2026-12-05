@@ -18,3 +18,4 @@ server/.env.*.local
 
 # User-uploaded content (kept in local ZIP, excluded from Git)
 uploads/
+.neon

@@ -1,10 +1,11 @@
 
+require('dotenv').config({ path: '../.env.local' });
 require('dotenv').config();
 
 const express = require('express');
 const session = require('express-session');
 const cors = require('cors');
-const sql = require('mssql/msnodesqlv8');
+const sql = require('./db');
 const bcrypt = require('bcrypt');
 const path = require('path');
 const fs = require('fs');
@@ -63,10 +64,14 @@ const gameUpload = multer({
 // =========================
 
 app.use(cors({
-    origin: 'http://localhost:3000',
+    origin: (origin, callback) => {
+        const allowed = !origin || /^https:\/\/shyngys335\.github\.io$/.test(origin) || /^http:\/\/localhost(:\d+)?$/.test(origin) || /^http:\/\/127\.0\.0\.1(:\d+)?$/.test(origin);
+        callback(allowed ? null : new Error('Origin is not allowed by CORS'), allowed);
+    },
     credentials: true
 }));
 
+app.set('trust proxy', 1);
 app.use(express.json());
 
 app.use(session({
@@ -75,8 +80,8 @@ app.use(session({
     saveUninitialized: false,
     cookie: {
         httpOnly: true,
-        secure: false,
-        sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
         maxAge: 1000 * 60 * 60 * 24
     }
 }));
@@ -84,17 +89,14 @@ app.use(session({
 app.use(express.static(path.join(__dirname, '..')));
 
 // =========================
-// ПОДКЛЮЧЕНИЕ SQL SERVER
+// ПОДКЛЮЧЕНИЕ POSTGRESQL (Neon)
 // =========================
+const config = {};
 
-const config = {
-    connectionString:
-        `Driver={${process.env.DB_DRIVER || 'ODBC Driver 18 for SQL Server'}};` +
-        `Server=${process.env.DB_SERVER};` +
-        `Database=${process.env.DB_NAME};` +
-        'Trusted_Connection=Yes;' +
-        'TrustServerCertificate=Yes;'
-};
+function publicFileUrl(req, relativePath) {
+    const base = (process.env.PUBLIC_API_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
+    return `${base}${relativePath}`;
+}
 
 // =========================
 // ГЛАВНАЯ СТРАНИЦА
@@ -212,7 +214,7 @@ app.post('/api/register', async (req, res) => {
             message: 'Регистрация прошла успешно'
         });
     } catch (err) {
-        if (err.number === 2627 || err.number === 2601) {
+        if (err.code === '23505' || err.number === 2627 || err.number === 2601) {
             return res.status(409).json({
                 error: 'Этот email уже зарегистрирован'
             });
@@ -600,7 +602,7 @@ app.post('/api/feedback', (req, res, next) => {
 
     try {
         const pool = await sql.connect(config);
-        const imagePath = req.file ? `/uploads/feedback/${req.file.filename}` : null;
+        const imagePath = req.file ? publicFileUrl(req, `/uploads/feedback/${req.file.filename}`) : null;
 
         await pool.request()
             .input('userId', sql.Int, req.session.userId)
@@ -636,15 +638,15 @@ app.post('/api/games', requireStaff, gameUpload.single('image'), async (req, res
     }
     try {
         const pool = await sql.connect(config);
-        const imagePath = req.file ? `/uploads/games/${req.file.filename}` : null;
+        const imagePath = req.file ? publicFileUrl(req, `/uploads/games/${req.file.filename}`) : null;
         const result = await pool.request()
             .input('gameName', sql.NVarChar(100), gameName.trim())
             .input('description', sql.NVarChar(sql.MAX), description || null)
             .input('imagePath', sql.NVarChar(500), imagePath)
             .query(`
                 INSERT INTO Games (GameName, Description, ImagePath)
-                OUTPUT INSERTED.*
                 VALUES (@gameName, @description, @imagePath)
+                RETURNING *
             `);
         return res.status(201).json(result.recordset[0]);
     } catch (err) {
@@ -790,7 +792,7 @@ app.put('/api/games/:id', requireStaff, gameUpload.single('image'), async (req, 
             return res.status(404).json({ error: 'Игра не найдена' });
         }
         const imagePath = req.file
-            ? `/uploads/games/${req.file.filename}`
+            ? publicFileUrl(req, `/uploads/games/${req.file.filename}`)
             : old.recordset[0].ImagePath;
         const result = await pool.request()
             .input('gameId', sql.Int, gameId)
@@ -859,35 +861,21 @@ async function saveArticleProgress(req, res, status) {
     }
     try {
         const pool = await sql.connect(config);
-        const result = await pool.request()
+        await pool.request()
             .input('userId', sql.Int, req.session.userId)
             .input('gameName', sql.NVarChar(100), gameName)
             .input('status', sql.NVarChar(30), status)
             .query(`
-                DECLARE @gameId INT;
-                SELECT @gameId = GameID FROM Games WHERE GameName = @gameName;
-                IF @gameId IS NULL
-                    THROW 50001, N'Игра не найдена в таблице Games', 1;
-
-                IF EXISTS (
-                    SELECT 1 FROM GameProgress
-                    WHERE UserID = @userId AND GameID = @gameId
-                )
-                BEGIN
-                    UPDATE GameProgress
-                    SET Status = CASE
-                        WHEN Status = N'Прочитано' THEN Status
-                        WHEN @status = N'Прочитано' THEN N'Прочитано'
-                        ELSE N'Изучается'
+                INSERT INTO GameProgress (UserID, GameID, Status, LastUpdated)
+                SELECT @userId, GameID, @status, NOW()
+                FROM Games WHERE GameName = @gameName
+                ON CONFLICT (UserID, GameID) DO UPDATE SET
+                    Status = CASE
+                        WHEN GameProgress.Status = 'Прочитано' THEN 'Прочитано'
+                        WHEN EXCLUDED.Status = 'Прочитано' THEN 'Прочитано'
+                        ELSE 'Изучается'
                     END,
-                    LastUpdated = GETDATE()
-                    WHERE UserID = @userId AND GameID = @gameId;
-                END
-                ELSE
-                BEGIN
-                    INSERT INTO GameProgress (UserID, GameID, Status, LastUpdated)
-                    VALUES (@userId, @gameId, @status, GETDATE());
-                END;
+                    LastUpdated = NOW()
             `);
         return res.json({ message: status === 'Прочитано' ? 'Статья прочитана' : 'Изучение начато' });
     } catch (err) {
